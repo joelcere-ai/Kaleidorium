@@ -81,7 +81,7 @@ export function GlobalArtworkSearchResults() {
               <button
                 key={artwork.id}
                 type="button"
-                className="discover-mobile-card text-left overflow-hidden cursor-pointer"
+                className="discover-mobile-card text-left overflow-hidden cursor-pointer rounded-[20px] border border-[#1E1E1C]/[0.07] shadow-[0_8px_28px_rgba(20,20,20,0.06)]"
                 onClick={() => goToArtworkInDiscover(artwork)}
               >
                 <div className="discover-mobile-artwork-frame !h-72">

@@ -1303,11 +1303,13 @@ const handleButtonAction = async (action: 'like' | 'dislike' | 'info', artwork: 
       <div className={getMainAreaClasses()}>
         <div
           ref={containerRef}
-          className="h-full overflow-y-auto p-4 space-y-5 discover-feed-bg"
+          className="h-full overflow-y-auto py-4 space-y-5 discover-feed-bg"
         >
           {/* Kurator Banner — above the feed */}
           {view === "discover" && localPreferences && (
-            <KuratorBanner localPreferences={localPreferences} isRegistered={isRegistered} newArtworkCount={newArtworkCount} />
+            <div className="px-4">
+              <KuratorBanner localPreferences={localPreferences} isRegistered={isRegistered} newArtworkCount={newArtworkCount} />
+            </div>
           )}
 
           {visibleArtworks.map((artwork, index) => (
@@ -1331,7 +1333,7 @@ const handleButtonAction = async (action: 'like' | 'dislike' | 'info', artwork: 
                   src={artwork.artwork_image}
                   alt={artwork.title}
                   fill
-                  className="object-contain p-3 transition-opacity duration-300"
+                  className="object-cover transition-opacity duration-300"
                   sizes="100vw"
                   priority={index < 3}
                 />
