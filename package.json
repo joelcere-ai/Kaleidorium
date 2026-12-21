@@ -7,10 +7,14 @@
     "dev:stable": "./dev.sh",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "ios:sync": "cap sync ios",
+    "ios:open": "cap open ios"
   },
   "dependencies": {
     "@aws-sdk/client-ses": "^3.787.0",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1",
     "@emailjs/browser": "^4.4.1",
     "@google/generative-ai": "^0.2.1",
     "@radix-ui/react-alert-dialog": "^1.1.6",
@@ -47,6 +51,7 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
     "@types/node": "^20.11.20",
     "@types/react": "^18.2.58",
     "@types/react-dom": "^18.2.19",

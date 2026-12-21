@@ -1,0 +1,14 @@
+{
+  "appId": "com.kaleidorium.app",
+  "appName": "Kaleidorium",
+  "webDir": "mobile/www",
+  "server": {
+    "url": "https://www.kaleidorium.com",
+    "errorPath": "index.html"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#FFFFFF",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

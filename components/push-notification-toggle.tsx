@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Bell, BellOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/lib/supabase";
+import { isNativeApp } from "@/lib/utils";
 
 type PushState = "loading" | "unsupported" | "ios-install" | "denied" | "off" | "on" | "busy";
 
@@ -45,6 +46,10 @@ export function PushNotificationToggle() {
 
   useEffect(() => {
     if (!VAPID_PUBLIC_KEY) return;
+    if (isNativeApp()) {
+      setState("unsupported");
+      return;
+    }
     const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
     if (!supported) {
       setState(isIos() && !isStandalone() ? "ios-install" : "unsupported");

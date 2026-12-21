@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import { X, Download, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { isNativeApp } from "@/lib/utils"
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[]
@@ -200,7 +201,7 @@ export function MobileInstallPrompt() {
     const standalone =
       (window.navigator as any).standalone === true ||
       window.matchMedia("(display-mode: standalone)").matches
-    if (standalone) return
+    if (standalone || isNativeApp()) return
 
     // Clear the old permanent-suppress key so users who were previously
     // stuck (pwa-prompt-interacted=true but app not actually installed)
