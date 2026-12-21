@@ -1,7 +1,7 @@
 // Kaleidorium Service Worker
 // Cache name bump forces the browser to install the new SW and clear old caches
 
-const CACHE_NAME = 'kaleidorium-v10';
+const CACHE_NAME = 'kaleidorium-v11';
 const STATIC_ASSETS = [
   '/manifest.json',
 ];
@@ -74,5 +74,46 @@ self.addEventListener('fetch', (event) => {
   // Everything else: network only
   event.respondWith(
     fetch(event.request).catch(() => new Response('Offline', { status: 503 }))
+  );
+});
+
+// Push: show the daily digest sent by /api/cron/push-digest
+self.addEventListener('push', (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (err) {
+    data = { body: event.data ? event.data.text() : '' };
+  }
+
+  const title = data.title || 'Kaleidorium';
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: data.body || 'New artworks are waiting for you.',
+      icon: '/logos/kaleidorium-icon-192.png?v=14',
+      badge: '/logos/kaleidorium-icon-96.png?v=14',
+      tag: data.tag || 'kaleidorium',
+      data: { url: data.url || '/' },
+    })
+  );
+});
+
+// Notification tap: focus an open Kaleidorium window or open a new one
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = new URL(
+    (event.notification.data && event.notification.data.url) || '/',
+    self.location.origin
+  ).href;
+
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windows) => {
+      for (const client of windows) {
+        if (new URL(client.url).origin === self.location.origin && 'focus' in client) {
+          return client.navigate(targetUrl).then((c) => (c || client).focus());
+        }
+      }
+      return self.clients.openWindow(targetUrl);
+    })
   );
 });

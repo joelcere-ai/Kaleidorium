@@ -39,12 +39,19 @@
     },
     "app/api/cron/generate-curated-collection/route.ts": {
       "maxDuration": 120
+    },
+    "app/api/cron/push-digest/route.ts": {
+      "maxDuration": 60
     }
   },
   "crons": [
     {
       "path": "/api/cron/generate-curated-collection",
       "schedule": "0 6 1 * *"
+    },
+    {
+      "path": "/api/cron/push-digest",
+      "schedule": "0 2 * * *"
     }
   ]
 } 

@@ -5,6 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Menu, X, User, Search, Heart, Palette, Info, Mail, BadgeAlert, Sparkles, Building2 } from "lucide-react";
 import { KaleidoriumWordmark } from "@/components/kaleidorium-wordmark";
+import { PushNotificationToggle } from "@/components/push-notification-toggle";
 
 interface NewMobileHeaderProps {
   currentPage?: string;
@@ -229,6 +230,8 @@ export function NewMobileHeader({ currentPage, collectionCount = 0, setView }: N
                 <User className="mr-3 h-5 w-5" />
                 Account
               </Button>
+
+              <PushNotificationToggle />
             </div>
 
             {/* Footer Links */}
