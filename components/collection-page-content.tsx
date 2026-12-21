@@ -50,13 +50,9 @@ export function CollectionPageContent({
   } = useArtworkSearch()
 
   const [sortBy, setSortBy] = useState<SortOption>("recent")
-  const [viewMode, setViewMode] = useState<ViewMode>(isMobile ? "list" : "grid")
+  const [viewMode, setViewMode] = useState<ViewMode>("grid")
   const [openMenuId, setOpenMenuId] = useState<string | null>(null)
   const menuRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    setViewMode(isMobile ? "list" : "grid")
-  }, [isMobile])
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -206,34 +202,51 @@ export function CollectionPageContent({
               </select>
             </label>
 
-            {!isMobile && (
-              <div className="collection-view-toggle">
-                <button
-                  type="button"
-                  className={`collection-view-toggle-btn${
-                    viewMode === "grid" ? " collection-view-toggle-btn--active" : ""
-                  }`}
-                  onClick={() => setViewMode("grid")}
-                  aria-label="Grid view"
-                >
-                  <LayoutGrid className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  className={`collection-view-toggle-btn${
-                    viewMode === "list" ? " collection-view-toggle-btn--active" : ""
-                  }`}
-                  onClick={() => setViewMode("list")}
-                  aria-label="List view"
-                >
-                  <List className="w-4 h-4" />
-                </button>
-              </div>
-            )}
+            <div className="collection-view-toggle">
+              <button
+                type="button"
+                className={`collection-view-toggle-btn${
+                  viewMode === "grid" ? " collection-view-toggle-btn--active" : ""
+                }`}
+                onClick={() => setViewMode("grid")}
+                aria-label="Grid view"
+              >
+                <LayoutGrid className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                className={`collection-view-toggle-btn${
+                  viewMode === "list" ? " collection-view-toggle-btn--active" : ""
+                }`}
+                onClick={() => setViewMode("list")}
+                aria-label="List view"
+              >
+                <List className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </section>
 
-        {viewMode === "grid" && !isMobile ? (
+        {viewMode === "grid" && isMobile ? (
+          <div className="collection-mosaic">
+            {sortedArtworks.map((artwork) => (
+              <button
+                key={artwork.id}
+                type="button"
+                className="collection-mosaic-tile"
+                onClick={() => onViewInDiscover(artwork)}
+                aria-label={`${artwork.title} by ${artwork.artist}`}
+              >
+                <img
+                  src={artwork.artwork_image || "/placeholder.svg"}
+                  alt={artwork.title}
+                  className="collection-mosaic-image"
+                  loading="lazy"
+                />
+              </button>
+            ))}
+          </div>
+        ) : viewMode === "grid" ? (
           <div className="collection-grid">
             {sortedArtworks.map((artwork) => (
               <article
