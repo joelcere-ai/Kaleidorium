@@ -1,5 +1,5 @@
 /** Shared OpenAI runner for The Kurator (Responses API). */
-export const KURATOR_MODEL = "gpt-5-mini"
+export const KURATOR_MODEL = "gpt-5.4-mini"
 
 const KURATOR_INSTRUCTIONS =
   "You are The Kurator, Kaleidorium's expert art curator. You write in a refined, specific, editorial voice and avoid generic phrases. When asked for JSON, respond with valid JSON only."
@@ -43,7 +43,7 @@ export async function runKurator({ input, webSearch, jsonSchema }: KuratorRunOpt
       instructions: KURATOR_INSTRUCTIONS,
       input: typeof input === "string" ? input : [{ role: "user", content: input }],
       // Web search needs at least "low" reasoning on GPT-5 models.
-      reasoning: { effort: webSearch ? "low" : "minimal" },
+      reasoning: { effort: webSearch ? "low" : "none" },
       ...(webSearch ? { tools: [{ type: "web_search" }] } : {}),
       text: {
         format: jsonSchema
