@@ -84,12 +84,12 @@ function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label className="block mb-1 text-sm font-sans font-bold text-black">Your Email</label>
+        <label className="block mb-1.5 text-sm font-medium text-[#1E1E1C]">Your Email</label>
         <input
           type="email"
-          className="font-sans border rounded px-3 py-2 w-full text-sm"
+          className="w-full rounded-lg border border-[rgba(30,30,28,0.14)] bg-white px-3 py-2 text-sm text-[#1E1E1C] placeholder:text-[#8A8A84] focus:outline-none focus:border-[#6B4FD4] focus:ring-2 focus:ring-[#6B4FD4]/15"
           value={email}
           onChange={e => setEmail(e.target.value)}
           required
@@ -97,9 +97,9 @@ function ContactForm() {
         />
       </div>
       <div>
-        <label className="block mb-1 text-sm font-sans font-bold text-black">Subject</label>
+        <label className="block mb-1.5 text-sm font-medium text-[#1E1E1C]">Subject</label>
         <input
-          className="font-sans border rounded px-3 py-2 w-full text-sm"
+          className="w-full rounded-lg border border-[rgba(30,30,28,0.14)] bg-white px-3 py-2 text-sm text-[#1E1E1C] placeholder:text-[#8A8A84] focus:outline-none focus:border-[#6B4FD4] focus:ring-2 focus:ring-[#6B4FD4]/15"
           value={subject}
           onChange={e => setSubject(e.target.value)}
           required
@@ -107,9 +107,9 @@ function ContactForm() {
         />
       </div>
       <div>
-        <label className="block mb-1 text-sm font-sans font-bold text-black">Message</label>
+        <label className="block mb-1.5 text-sm font-medium text-[#1E1E1C]">Message</label>
         <textarea
-          className="font-sans border rounded px-3 py-2 w-full text-sm"
+          className="w-full rounded-lg border border-[rgba(30,30,28,0.14)] bg-white px-3 py-2 text-sm text-[#1E1E1C] placeholder:text-[#8A8A84] focus:outline-none focus:border-[#6B4FD4] focus:ring-2 focus:ring-[#6B4FD4]/15"
           value={message}
           onChange={e => setMessage(e.target.value)}
           required
@@ -117,15 +117,10 @@ function ContactForm() {
           rows={6}
         />
       </div>
-      <button
-        type="submit"
-        className="font-sans bg-white border border-[#000000] text-[#000000] font-bold px-4 py-2 rounded text-sm hover:bg-[#8B6AD4] hover:border-[#8B6AD4] hover:text-white hover:scale-[1.02] active:scale-95 transition-all"
-        disabled={loading}
-        style={{fontFamily: 'Arial, sans-serif'}}
-      >
-        {loading ? "Sending..." : "Submit"}
-      </button>
-      {status && <div className="font-sans mt-4 text-center text-[#6B4FD4] text-sm">{status}</div>}
+      <Button type="submit" size="sm" disabled={loading}>
+        {loading ? "Sending..." : "Send message"}
+      </Button>
+      {status && <p className="text-sm text-[#6B4FD4]">{status}</p>}
     </form>
   );
 }
@@ -647,13 +642,21 @@ function HomeContent() {
       
       case "contact":
         return (
-          <div className="flex-1 overflow-y-auto">
-            <div className="container mx-auto px-4 py-8 max-w-lg">
-              <h1 className="font-serif text-2xl text-[#1E1E1C] mb-2">Contact us</h1>
-              <p className="text-sm text-[#5F5F5A] mb-6">
-                Questions, feedback or partnership ideas? Send us a message and our curators will get back to you.
-              </p>
-              <ContactForm />
+          <div className="flex-1 overflow-y-auto bg-[#F3F3F1]">
+            <div className="taste-profile-page">
+              <div className="taste-profile-inner">
+                <header className="taste-profile-header">
+                  <div>
+                    <h1 className="taste-profile-title">Contact us</h1>
+                    <p className="taste-profile-subtitle">
+                      Questions, feedback or partnership ideas? Send us a message and our curators will get back to you.
+                    </p>
+                  </div>
+                </header>
+                <section className="taste-profile-panel max-w-2xl">
+                  <ContactForm />
+                </section>
+              </div>
             </div>
           </div>
         );
