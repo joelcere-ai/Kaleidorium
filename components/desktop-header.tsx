@@ -129,6 +129,14 @@ export function DesktopHeader({
           >
             Why Join?
           </button>
+
+          <button
+            type="button"
+            className={navLinkClass(isSelected("contact"))}
+            onClick={() => handleNavigation("contact")}
+          >
+            Contact
+          </button>
         </nav>
 
         {/* Utility icons */}
