@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Menu, X, User, Search, Heart, Palette, Info, Mail, BadgeAlert, Sparkles, Building2 } from "lucide-react";
+import { Menu, X, User, Search, Heart, Info, Mail, BadgeAlert, Sparkles } from "lucide-react";
 import { KaleidoriumWordmark } from "@/components/kaleidorium-wordmark";
 import { PushNotificationToggle } from "@/components/push-notification-toggle";
 
@@ -15,36 +15,15 @@ interface NewMobileHeaderProps {
 
 export function NewMobileHeader({ currentPage, collectionCount = 0, setView }: NewMobileHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [audience, setAudience] = useState<"artist" | "gallery" | null>(null);
   const router = useRouter();
   const pathname = usePathname();
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const role = params.get("role");
-    const onWhyPage = currentPage === "why-kaleidorium" || params.get("view") === "why-kaleidorium";
-    if (currentPage === "for-artists" || (onWhyPage && role === "artist")) {
-      setAudience("artist");
-    } else if (currentPage === "for-galleries" || (onWhyPage && role === "gallery")) {
-      setAudience("gallery");
-    } else {
-      setAudience(null);
-    }
-  }, [currentPage]);
 
   const handleNavigation = (view: "discover" | "collection" | "profile" | "why-kaleidorium" | "for-artists" | "for-galleries" | "about" | "contact" | "pricing" | "terms" | "privacy") => {
     if (view === "discover" && (window as any).clearArtDiscoveryFilters) {
       (window as any).clearArtDiscoveryFilters();
     }
-    setAudience(null);
     setView(view);
     setIsMenuOpen(false);
-  };
-
-  const openAudience = (role: "artist" | "gallery") => {
-    setAudience(role);
-    setIsMenuOpen(false);
-    router.push(`/?view=why-kaleidorium&role=${role}`);
   };
 
   const handleLogoClick = () => {
@@ -179,34 +158,12 @@ export function NewMobileHeader({ currentPage, collectionCount = 0, setView }: N
               <Button
                 variant="ghost"
                 className={`mobile-menu-btn w-full ${
-                  !audience && (isCurrentPage("why-kaleidorium") || isCurrentPage("about") || currentPage === "why-kaleidorium" || currentPage === "about") ? "font-semibold underline" : ""
+                  isCurrentPage("why-kaleidorium") || isCurrentPage("about") || isCurrentPage("for-artists") || isCurrentPage("for-galleries") || currentPage === "why-kaleidorium" || currentPage === "about" ? "font-semibold underline" : ""
                 }`}
                 onClick={() => handleNavigation("why-kaleidorium")}
               >
                 <Info className="mr-3 h-5 w-5" />
                 Why Join?
-              </Button>
-
-              <Button
-                variant="ghost"
-                className={`mobile-menu-btn w-full ${
-                  audience === "artist" || isCurrentPage("for-artists") ? "font-semibold underline" : ""
-                }`}
-                onClick={() => openAudience("artist")}
-              >
-                <Palette className="mr-3 h-5 w-5" />
-                For Artists
-              </Button>
-
-              <Button
-                variant="ghost"
-                className={`mobile-menu-btn w-full ${
-                  audience === "gallery" || isCurrentPage("for-galleries") ? "font-semibold underline" : ""
-                }`}
-                onClick={() => openAudience("gallery")}
-              >
-                <Building2 className="mr-3 h-5 w-5" />
-                For Galleries
               </Button>
 
               <Button

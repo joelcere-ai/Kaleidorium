@@ -7,8 +7,7 @@ const updated = new Date('2026-11-19')
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: updated, changeFrequency: 'daily', priority: 1 },
-    { url: `${SITE_URL}/for-artists`, lastModified: updated, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${SITE_URL}/for-galleries`, lastModified: updated, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE_URL}/?view=why-kaleidorium`, lastModified: updated, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/about`, lastModified: updated, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/featured`, lastModified: updated, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/for-artists/register`, lastModified: updated, changeFrequency: 'monthly', priority: 0.7 },

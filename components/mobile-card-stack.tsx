@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useRef, useEffect, useCallback } from "react"
-import { Heart, Info, Menu, Search, Palette, Mail, User, Facebook, Instagram, MessageCircle, Trash, RefreshCw, ChevronDown, ChevronUp, X, Copy, BadgeAlert, Sparkles, Building2 } from "lucide-react"
+import { Heart, Info, Menu, Search, Mail, User, Facebook, Instagram, MessageCircle, Trash, RefreshCw, ChevronDown, ChevronUp, X, Copy, BadgeAlert, Sparkles } from "lucide-react"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -962,28 +962,6 @@ const handleButtonAction = async (action: 'like' | 'dislike' | 'info', artwork: 
                   variant="ghost"
                   className="mobile-menu-btn w-full"
                   onClick={() => {
-                    setShowMenuModal(false)
-                    router.push("/?view=why-kaleidorium&role=artist")
-                  }}
-                >
-                  <Palette className="mr-3 h-5 w-5" />
-                  For Artists
-                </Button>
-                <Button
-                  variant="ghost"
-                  className="mobile-menu-btn w-full"
-                  onClick={() => {
-                    setShowMenuModal(false)
-                    router.push("/?view=why-kaleidorium&role=gallery")
-                  }}
-                >
-                  <Building2 className="mr-3 h-5 w-5" />
-                  For Galleries
-                </Button>
-                <Button
-                  variant="ghost"
-                  className="mobile-menu-btn w-full"
-                  onClick={() => {
                     router.push("/contact");
                     setShowMenuModal(false);
                   }}
@@ -1760,28 +1738,6 @@ const handleButtonAction = async (action: 'like' | 'dislike' | 'info', artwork: 
               >
                 <Info className="mr-3 h-5 w-5" />
                 Why Join?
-              </Button>
-              <Button
-                variant="ghost"
-                className="mobile-menu-btn w-full"
-                onClick={() => {
-                  setShowMenuModal(false)
-                  router.push("/?view=why-kaleidorium&role=artist")
-                }}
-              >
-                <Palette className="mr-3 h-5 w-5" />
-                For Artists
-              </Button>
-              <Button
-                variant="ghost"
-                className="mobile-menu-btn w-full"
-                onClick={() => {
-                  setShowMenuModal(false)
-                  router.push("/?view=why-kaleidorium&role=gallery")
-                }}
-              >
-                <Building2 className="mr-3 h-5 w-5" />
-                For Galleries
               </Button>
               <Button
                 variant="ghost"

@@ -396,14 +396,10 @@ function viewPage(name: string, description: string, url: string, audience: stri
 }
 
 export function canonicalForView(view: string, role: string | null): string {
-  if (view === "why-kaleidorium") {
-    if (role === "artist") return absoluteUrl(PAGES.forArtists.path)
-    if (role === "gallery") return absoluteUrl(PAGES.forGalleries.path)
+  if (view === "why-kaleidorium" || view === "for-artists" || view === "for-galleries") {
     return `${SITE_URL}/?view=why-kaleidorium`
   }
   if (view === "about") return absoluteUrl(PAGES.about.path)
-  if (view === "for-artists") return absoluteUrl(PAGES.forArtists.path)
-  if (view === "for-galleries") return absoluteUrl(PAGES.forGalleries.path)
   if (view === "contact") return absoluteUrl(PAGES.contact.path)
   if (view === "terms") return absoluteUrl(PAGES.terms.path)
   if (view === "privacy") return absoluteUrl(PAGES.privacy.path)
@@ -434,16 +430,12 @@ export function jsonLdForView(view: string, role: string | null) {
   if (view === "why-kaleidorium") {
     const artist = role === "artist"
     const gallery = role === "gallery"
-    const url = artist
-      ? absoluteUrl(PAGES.forArtists.path)
-      : gallery
-        ? absoluteUrl(PAGES.forGalleries.path)
-        : `${SITE_URL}/?view=why-kaleidorium`
+    const url = `${SITE_URL}/?view=why-kaleidorium`
     const name = artist
       ? fullTitle(PAGES.forArtists.title)
       : gallery
         ? fullTitle(PAGES.forGalleries.title)
-        : fullTitle("How it works")
+        : fullTitle("Why Join?")
     const description = artist
       ? PAGES.forArtists.description
       : gallery

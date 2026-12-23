@@ -93,6 +93,21 @@ const ROLE_CARDS: {
   },
 ]
 
+const ROLE_STATEMENT: Record<Role, { headline: string; sub: string }> = {
+  collector: {
+    headline: "Let your curiosity lead you somewhere unexpected.",
+    sub: "No fees. No subscriptions. Just art.",
+  },
+  artist: {
+    headline: "Get your work in front of collectors who will truly appreciate it.",
+    sub: "No Fees. No Commissions.",
+  },
+  gallery: {
+    headline: "Grow your collector base effortlessly.",
+    sub: "No Fees. No Commissions.",
+  },
+}
+
 const GOOD_TO_KNOW: Record<Role, string> = {
   collector:
     "Your taste stays yours. You choose what to save, how you explore, and when you connect with artists.",
@@ -495,16 +510,14 @@ export function WhyKaleidoriumPage({ initialRole, onRoleChange }: WhyKaleidorium
   const router = useRouter()
   const formRef = useRef<HTMLDivElement>(null)
   const howItWorksRef = useRef<HTMLDivElement>(null)
-  const [selectedRole, setSelectedRole] = useState<Role | null>(initialRole ?? "collector")
-  const [showInvitePanel, setShowInvitePanel] = useState(false)
+  const [selectedRole, setSelectedRole] = useState<Role>(initialRole ?? "collector")
   const [artistSignupMode, setArtistSignupMode] = useState<"assisted" | null>(null)
   const [gallerySignupMode, setGallerySignupMode] = useState<"assisted" | null>(null)
   const [expandedStep, setExpandedStep] = useState<number | null>(0)
-  const inviteRef = useRef<HTMLDivElement>(null)
   const artistFormRef = useRef<HTMLDivElement>(null)
   const galleryFormRef = useRef<HTMLDivElement>(null)
 
-  // How it works opens on the collector path. Artist and gallery links override it.
+  // Why Join opens on the collector path. Artist and gallery links override it.
   const searchParams = useSearchParams()
   const roleParam = searchParams.get("role")
   const landingRole: Role | null =
@@ -515,7 +528,6 @@ export function WhyKaleidoriumPage({ initialRole, onRoleChange }: WhyKaleidorium
   }, [landingRole])
 
   const handleRoleSelect = (role: Role) => {
-    setShowInvitePanel(false)
     setArtistSignupMode(null)
     setGallerySignupMode(null)
     setSelectedRole(role)
@@ -529,18 +541,7 @@ export function WhyKaleidoriumPage({ initialRole, onRoleChange }: WhyKaleidorium
     }, 80)
   }
 
-  const handleInviteSelect = () => {
-    setSelectedRole(null)
-    setArtistSignupMode(null)
-    setGallerySignupMode(null)
-    setShowInvitePanel(true)
-    const url = new URL(window.location.href)
-    url.searchParams.delete("role")
-    window.history.replaceState(null, "", url.toString())
-    setTimeout(() => {
-      inviteRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
-    }, 80)
-  }
+  const statement = ROLE_STATEMENT[selectedRole]
 
   return (
     <div className="hiw-page flex-1 overflow-y-auto">
@@ -548,41 +549,22 @@ export function WhyKaleidoriumPage({ initialRole, onRoleChange }: WhyKaleidorium
       {/* Hero */}
       <section className="hiw-hero">
         <div className="hiw-hero-inner">
-          {landingRole === "artist" ? (
-            <>
-              <h1 className="hiw-hero-title hiw-hero-title--statement">
-                Get your work in front of collectors who will truly appreciate it.
-              </h1>
-              <p className="hiw-hero-subtitle">No Fees. No Commissions.</p>
-            </>
-          ) : landingRole === "gallery" ? (
-            <>
-              <h1 className="hiw-hero-title hiw-hero-title--statement">
-                Grow your collector base effortlessly.
-              </h1>
-              <p className="hiw-hero-subtitle">No Fees. No Commissions.</p>
-            </>
-          ) : (
-            <>
-              <h1 className="hiw-hero-title">Art, Matched to Taste</h1>
-              <p className="hiw-hero-subtitle">
-                Whether you collect, create or represent art, Kaleidorium helps the right works find the right audience.
-              </p>
-            </>
-          )}
+          <h1 className="hiw-hero-title">Stop doomscrolling. Start artscrolling.</h1>
+          <p className="hiw-hero-subtitle">
+            Whether you collect, create or represent art, Kaleidorium helps the right works find the right audience.
+          </p>
           <ArtworkStrip />
         </div>
       </section>
 
-      {/* Role selector — only on How it works. Artist and gallery pages are already that path. */}
-      {landingRole !== "artist" && landingRole !== "gallery" && (
+      {/* Role selector */}
       <section className="hiw-explore">
         <div className="hiw-explore-inner">
-          <h2 className="hiw-section-title">Explore how it works</h2>
+          <h2 className="hiw-section-title">Why Join?</h2>
 
           <div className="hiw-role-grid">
             {ROLE_CARDS.map(({ role, label, tagline }) => {
-              const active = selectedRole === role && !showInvitePanel
+              const active = selectedRole === role
               return (
                 <button
                   key={role}
@@ -595,21 +577,11 @@ export function WhyKaleidoriumPage({ initialRole, onRoleChange }: WhyKaleidorium
                 </button>
               )
             })}
-            <button
-              type="button"
-              onClick={handleInviteSelect}
-              className={`hiw-role-card${showInvitePanel ? " is-active" : ""}`}
-            >
-              <span className="hiw-role-card-label">Invite an artist you admire</span>
-              <span className="hiw-role-card-tagline">
-                Share Kaleidorium with a creator you think should be discovered here.
-              </span>
-            </button>
           </div>
 
           <div className="hiw-role-list">
             {ROLE_CARDS.map(({ role, label, tagline }) => {
-              const active = selectedRole === role && !showInvitePanel
+              const active = selectedRole === role
               return (
                 <button
                   key={role}
@@ -625,230 +597,211 @@ export function WhyKaleidoriumPage({ initialRole, onRoleChange }: WhyKaleidorium
                 </button>
               )
             })}
-            <button
-              type="button"
-              onClick={handleInviteSelect}
-              className={`hiw-role-list-item${showInvitePanel ? " is-active" : ""}`}
-            >
-              <span className="hiw-role-list-text">
-                <span className="hiw-role-list-label">Invite an artist you admire</span>
-                <span className="hiw-role-list-tagline">
-                  Share Kaleidorium with a creator you think should be discovered here.
-                </span>
-              </span>
-              <ChevronRight className="hiw-role-list-chevron h-4 w-4" />
-            </button>
+          </div>
+
+          <div className="hiw-role-statement">
+            <p className="hiw-role-statement-headline">{statement.headline}</p>
+            <p className="hiw-role-statement-sub">{statement.sub}</p>
           </div>
         </div>
       </section>
-      )}
 
       {/* How It Works */}
-      {selectedRole && !showInvitePanel && (
-        <section ref={howItWorksRef} className="hiw-steps-section">
-          <div className="hiw-steps-inner">
-            <h2 className="hiw-section-title">How It Works</h2>
+      <section ref={howItWorksRef} className="hiw-steps-section">
+        <div className="hiw-steps-inner">
+          <h2 className="hiw-section-title">How It Works</h2>
 
-            <div className="hiw-steps-flow">
-              {HOW_IT_WORKS[selectedRole].map((step, i) => (
-                <Fragment key={step.title}>
-                  <div className="hiw-step-card">
-                    <div className="hiw-step-number">{i + 1}</div>
+          <div className="hiw-steps-flow">
+            {HOW_IT_WORKS[selectedRole].map((step, i) => (
+              <Fragment key={step.title}>
+                <div className="hiw-step-card">
+                  <div className="hiw-step-number">{i + 1}</div>
+                  <div className="hiw-step-visual-wrap">
+                    <StepIllustration role={selectedRole} index={i} />
+                  </div>
+                  <h3 className="hiw-step-title">{step.title}</h3>
+                  <p className="hiw-step-body">{step.body}</p>
+                </div>
+                {i < HOW_IT_WORKS[selectedRole].length - 1 && (
+                  <div className="hiw-step-connector" aria-hidden="true" />
+                )}
+              </Fragment>
+            ))}
+          </div>
+
+          <div className="hiw-steps-accordion">
+            {HOW_IT_WORKS[selectedRole].map((step, i) => {
+              const isOpen = expandedStep === i
+              return (
+                <div key={step.title} className="hiw-step-accordion-item">
+                  <button
+                    type="button"
+                    className="hiw-step-accordion-trigger"
+                    onClick={() => setExpandedStep(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                  >
+                    <span className="hiw-step-number">{i + 1}</span>
                     <div className="hiw-step-visual-wrap">
-                      <StepIllustration role={selectedRole} index={i} />
+                      <StepIllustration role={selectedRole} index={i} compact />
                     </div>
-                    <h3 className="hiw-step-title">{step.title}</h3>
-                    <p className="hiw-step-body">{step.body}</p>
-                  </div>
-                  {i < HOW_IT_WORKS[selectedRole].length - 1 && (
-                    <div className="hiw-step-connector" aria-hidden="true" />
-                  )}
-                </Fragment>
-              ))}
-            </div>
+                    <span className="hiw-step-title">{step.title}</span>
+                    <ChevronDown className={`hiw-step-accordion-chevron h-4 w-4${isOpen ? " is-open" : ""}`} />
+                  </button>
+                  {isOpen && <p className="hiw-step-accordion-body">{step.body}</p>}
+                </div>
+              )
+            })}
+          </div>
 
-            <div className="hiw-steps-accordion">
-              {HOW_IT_WORKS[selectedRole].map((step, i) => {
-                const isOpen = expandedStep === i
-                return (
-                  <div key={step.title} className="hiw-step-accordion-item">
-                    <button
-                      type="button"
-                      className="hiw-step-accordion-trigger"
-                      onClick={() => setExpandedStep(isOpen ? null : i)}
-                      aria-expanded={isOpen}
-                    >
-                      <span className="hiw-step-number">{i + 1}</span>
-                      <div className="hiw-step-visual-wrap">
-                        <StepIllustration role={selectedRole} index={i} compact />
-                      </div>
-                      <span className="hiw-step-title">{step.title}</span>
-                      <ChevronDown className={`hiw-step-accordion-chevron h-4 w-4${isOpen ? " is-open" : ""}`} />
-                    </button>
-                    {isOpen && <p className="hiw-step-accordion-body">{step.body}</p>}
-                  </div>
-                )
-              })}
+          <div className="hiw-good-to-know">
+            <div className="hiw-good-to-know-icon">
+              <Lightbulb className="h-4 w-4" />
             </div>
-
-            <div className="hiw-good-to-know">
-              <div className="hiw-good-to-know-icon">
-                <Lightbulb className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="hiw-good-to-know-title">Good to know</p>
-                <p className="hiw-good-to-know-text">{GOOD_TO_KNOW[selectedRole]}</p>
-              </div>
+            <div>
+              <p className="hiw-good-to-know-title">Good to know</p>
+              <p className="hiw-good-to-know-text">{GOOD_TO_KNOW[selectedRole]}</p>
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* Role-specific forms */}
-      {(selectedRole || showInvitePanel) && (
-        <section ref={formRef} className="hiw-form-section">
-          <div className="hiw-form-inner">
-            {showInvitePanel && (
-              <div ref={inviteRef}>
+      <section ref={formRef} className="hiw-form-section">
+        <div className="hiw-form-inner">
+          {selectedRole === "collector" && (
+            <>
+              <h2 className="hiw-form-heading">Join as a Collector</h2>
+              <p className="hiw-form-subheading">
+                Start discovering art through a more personal, taste-led experience.
+              </p>
+              <div className="hiw-form-card text-center">
+                <p className="text-[15px] leading-relaxed text-[#5F5F5A] mb-5">
+                  Collectors register directly. Create your free account to start discovering artworks matched to your taste.
+                </p>
+                <Button variant="outline" onClick={() => router.push("/register")}>
+                  Create your free account
+                </Button>
+                <p className="text-[13px] text-[#8A8A84] mt-3">Free to join. No credit card required.</p>
+              </div>
+              <div className="mt-10">
                 <InviteArtistShare />
               </div>
-            )}
+            </>
+          )}
 
-            {selectedRole === "collector" && !showInvitePanel && (
-              <>
-                <h2 className="hiw-form-heading">Join as a Collector</h2>
-                <p className="hiw-form-subheading">
-                  Start discovering art through a more personal, taste-led experience.
-                </p>
-                <div className="hiw-form-card text-center">
-                  <p className="text-[15px] leading-relaxed text-[#5F5F5A] mb-5">
-                    Collectors register directly. Create your free account to start discovering artworks matched to your taste.
-                  </p>
-                  <Button variant="outline" onClick={() => router.push("/register")}>
-                    Create your free account
+          {selectedRole === "artist" && (
+            <>
+              {artistSignupMode !== "assisted" ? (
+                <>
+                  <h2 className="hiw-form-heading">Get started as an artist</h2>
+                  <p className="hiw-form-subheading">Choose how you would like to join Kaleidorium.</p>
+                  <div className="hiw-form-option-grid">
+                    <div className="hiw-form-option">
+                      <h3>Create your account</h3>
+                      <p>Register yourself and upload your first artwork straight away.</p>
+                      <Button variant="outline" className="w-full" onClick={() => router.push("/for-artists/register")}>
+                        Create your account
+                      </Button>
+                    </div>
+                    <div className="hiw-form-option">
+                      <h3>Let us do it for you</h3>
+                      <p>Send us your details and artwork information and we will create your account for you.</p>
+                      <Button
+                        variant="outline"
+                        className="w-full"
+                        onClick={() => {
+                          setArtistSignupMode("assisted")
+                          setTimeout(() => {
+                            artistFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+                          }, 80)
+                        }}
+                      >
+                        Let us create your account
+                      </Button>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div ref={artistFormRef}>
+                  <Button
+                    variant="ghost"
+                    className="mb-4 text-sm text-[#5F5F5A] hover:text-[#1E1E1C]"
+                    onClick={() => setArtistSignupMode(null)}
+                  >
+                    ← Back to options
                   </Button>
-                  <p className="text-[13px] text-[#8A8A84] mt-3">Free to join. No credit card required.</p>
+                  <h2 className="hiw-form-heading">Let us create your account</h2>
+                  <p className="hiw-form-subheading">
+                    Send us your details and artwork information. We&apos;ll create your artist account and email you your login details.
+                  </p>
+                  <div className="hiw-form-card bg-white">
+                    <ForArtistsForm />
+                  </div>
                 </div>
-                <div className="mt-10">
-                  <InviteArtistShare />
-                </div>
-              </>
-            )}
+              )}
+              <div className="mt-10">
+                <InviteArtistShare />
+              </div>
+            </>
+          )}
 
-            {selectedRole === "artist" && !showInvitePanel && (
-              <>
-                {artistSignupMode !== "assisted" ? (
-                  <>
-                    <h2 className="hiw-form-heading">Get started as an artist</h2>
-                    <p className="hiw-form-subheading">Choose how you would like to join Kaleidorium.</p>
-                    <div className="hiw-form-option-grid">
-                      <div className="hiw-form-option">
-                        <h3>Create your account</h3>
-                        <p>Register yourself and upload your first artwork straight away.</p>
-                        <Button variant="outline" className="w-full" onClick={() => router.push("/for-artists/register")}>
-                          Create your account
-                        </Button>
-                      </div>
-                      <div className="hiw-form-option">
-                        <h3>Let us do it for you</h3>
-                        <p>Send us your details and artwork information and we will create your account for you.</p>
-                        <Button
-                          variant="outline"
-                          className="w-full"
-                          onClick={() => {
-                            setArtistSignupMode("assisted")
-                            setTimeout(() => {
-                              artistFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
-                            }, 80)
-                          }}
-                        >
-                          Let us create your account
-                        </Button>
-                      </div>
+          {selectedRole === "gallery" && (
+            <>
+              {gallerySignupMode !== "assisted" ? (
+                <>
+                  <h2 className="hiw-form-heading">Get started as a gallery</h2>
+                  <p className="hiw-form-subheading">Choose how you would like to join Kaleidorium.</p>
+                  <div className="hiw-form-option-grid">
+                    <div className="hiw-form-option">
+                      <h3>Create your account</h3>
+                      <p>Register yourself and set up your gallery profile straight away.</p>
+                      <Button variant="outline" className="w-full" onClick={() => router.push("/for-galleries/register")}>
+                        Create your account
+                      </Button>
                     </div>
-                  </>
-                ) : (
-                  <div ref={artistFormRef}>
-                    <Button
-                      variant="ghost"
-                      className="mb-4 text-sm text-[#5F5F5A] hover:text-[#1E1E1C]"
-                      onClick={() => setArtistSignupMode(null)}
-                    >
-                      ← Back to options
-                    </Button>
-                    <h2 className="hiw-form-heading">Let us create your account</h2>
-                    <p className="hiw-form-subheading">
-                      Send us your details and artwork information. We&apos;ll create your artist account and email you your login details.
-                    </p>
-                    <div className="hiw-form-card bg-white">
-                      <ForArtistsForm />
+                    <div className="hiw-form-option">
+                      <h3>Let us do it for you</h3>
+                      <p>Share your gallery details and we will create your account and upload artwork for you.</p>
+                      <Button
+                        variant="outline"
+                        className="w-full"
+                        onClick={() => {
+                          setGallerySignupMode("assisted")
+                          setTimeout(() => {
+                            galleryFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+                          }, 80)
+                        }}
+                      >
+                        Let us create your account
+                      </Button>
                     </div>
                   </div>
-                )}
-                <div className="mt-10">
-                  <InviteArtistShare />
-                </div>
-              </>
-            )}
-
-            {selectedRole === "gallery" && !showInvitePanel && (
-              <>
-                {gallerySignupMode !== "assisted" ? (
-                  <>
-                    <h2 className="hiw-form-heading">Get started as a gallery</h2>
-                    <p className="hiw-form-subheading">Choose how you would like to join Kaleidorium.</p>
-                    <div className="hiw-form-option-grid">
-                      <div className="hiw-form-option">
-                        <h3>Create your account</h3>
-                        <p>Register yourself and set up your gallery profile straight away.</p>
-                        <Button variant="outline" className="w-full" onClick={() => router.push("/for-galleries/register")}>
-                          Create your account
-                        </Button>
-                      </div>
-                      <div className="hiw-form-option">
-                        <h3>Let us do it for you</h3>
-                        <p>Share your gallery details and we will create your account and upload artwork for you.</p>
-                        <Button
-                          variant="outline"
-                          className="w-full"
-                          onClick={() => {
-                            setGallerySignupMode("assisted")
-                            setTimeout(() => {
-                              galleryFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
-                            }, 80)
-                          }}
-                        >
-                          Let us create your account
-                        </Button>
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <div ref={galleryFormRef}>
-                    <Button
-                      variant="ghost"
-                      className="mb-4 text-sm text-[#5F5F5A] hover:text-[#1E1E1C]"
-                      onClick={() => setGallerySignupMode(null)}
-                    >
-                      ← Back to options
-                    </Button>
-                    <h2 className="hiw-form-heading">Let us create your account</h2>
-                    <p className="hiw-form-subheading">
-                      Share your gallery profile, which artists and artwork you would like to feature and we&apos;ll take care of the rest.
-                    </p>
-                    <div className="hiw-form-card bg-white">
-                      <ForGalleriesForm />
-                    </div>
+                </>
+              ) : (
+                <div ref={galleryFormRef}>
+                  <Button
+                    variant="ghost"
+                    className="mb-4 text-sm text-[#5F5F5A] hover:text-[#1E1E1C]"
+                    onClick={() => setGallerySignupMode(null)}
+                  >
+                    ← Back to options
+                  </Button>
+                  <h2 className="hiw-form-heading">Let us create your account</h2>
+                  <p className="hiw-form-subheading">
+                    Share your gallery profile, which artists and artwork you would like to feature and we&apos;ll take care of the rest.
+                  </p>
+                  <div className="hiw-form-card bg-white">
+                    <ForGalleriesForm />
                   </div>
-                )}
-                <div className="mt-10">
-                  <InviteArtistShare />
                 </div>
-              </>
-            )}
-          </div>
-        </section>
-      )}
+              )}
+              <div className="mt-10">
+                <InviteArtistShare />
+              </div>
+            </>
+          )}
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="hiw-faq-section">

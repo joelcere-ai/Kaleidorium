@@ -2423,8 +2423,28 @@
 
   .hiw-role-grid {
     display: none;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.75rem;
+  }
+
+  .hiw-role-statement {
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    text-align: center;
+  }
+
+  .hiw-role-statement-headline {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+    line-height: 1.35;
+    color: #1E1E1C;
+    max-width: 40rem;
+    margin: 0 auto 0.4rem;
+  }
+
+  .hiw-role-statement-sub {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #5F5F5A;
   }
 
   .hiw-role-card {
