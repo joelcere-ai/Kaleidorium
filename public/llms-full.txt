@@ -52,9 +52,9 @@ Page: https://www.kaleidorium.com/featured
 ## Stable URLs
 
 - Discover: https://www.kaleidorium.com/
-- For artists: https://www.kaleidorium.com/for-artists
+- Why Join? for artists: https://www.kaleidorium.com/?view=why-kaleidorium&role=artist
 - Apply as an artist: https://www.kaleidorium.com/for-artists/register
-- For galleries: https://www.kaleidorium.com/for-galleries
+- Why Join? for galleries: https://www.kaleidorium.com/?view=why-kaleidorium&role=gallery
 - Apply as a gallery: https://www.kaleidorium.com/for-galleries/register
 - About: https://www.kaleidorium.com/about
 - Featured: https://www.kaleidorium.com/featured
