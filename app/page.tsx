@@ -645,17 +645,19 @@ function HomeContent() {
           <div className="flex-1 overflow-y-auto bg-[#F3F3F1]">
             <div className="taste-profile-page">
               <div className="taste-profile-inner">
-                <header className="taste-profile-header">
-                  <div>
-                    <h1 className="taste-profile-title">Contact us</h1>
-                    <p className="taste-profile-subtitle">
-                      Questions, feedback or partnership ideas? Send us a message and our curators will get back to you.
-                    </p>
-                  </div>
-                </header>
-                <section className="taste-profile-panel max-w-2xl">
-                  <ContactForm />
-                </section>
+                <div className="mx-auto w-full max-w-2xl">
+                  <header className="taste-profile-header">
+                    <div>
+                      <h1 className="taste-profile-title">Contact us</h1>
+                      <p className="taste-profile-subtitle">
+                        Questions, feedback or partnership ideas? Send us a message and our curators will get back to you.
+                      </p>
+                    </div>
+                  </header>
+                  <section className="taste-profile-panel">
+                    <ContactForm />
+                  </section>
+                </div>
               </div>
             </div>
           </div>
