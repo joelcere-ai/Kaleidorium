@@ -65,6 +65,7 @@ import CardStack from "./card-stack"
 import { KuratorBanner } from "./kurator-banner"
 import { ArtistNameWithBadge } from "@/components/artist-name-with-badge"
 import { DiscoverSearchBar } from "@/components/discover-search-bar"
+import { JoinBanner } from "@/components/join-banner"
 import { useArtworkSearch } from "@/contexts/artwork-search-context"
 import { loadTempCollection, saveTempCollection } from "@/lib/temp-collection"
 import {
@@ -2767,30 +2768,36 @@ export default function ArtDiscovery({ view, setView, collectionCount, setCollec
       {view === "discover" ? (
         <div className="flex flex-col flex-1 min-h-0 overflow-hidden discover-feed-bg">
           {!(isMobile || isTablet) && (
-            <DiscoverSearchBar
-              value={discoverSearchInput}
-              onChange={setDiscoverSearchInput}
-              onSubmit={handleDiscoverSearchSubmit}
-              onClear={handleDiscoverSearchClear}
-              activeQuery={discoverSearchQuery || null}
-              isLoading={discoverSearchLoading}
-              error={discoverSearchError}
-            />
+            <>
+              <JoinBanner onOpenHowItWorks={() => setView("why-kaleidorium")} />
+              <DiscoverSearchBar
+                value={discoverSearchInput}
+                onChange={setDiscoverSearchInput}
+                onSubmit={handleDiscoverSearchSubmit}
+                onClear={handleDiscoverSearchClear}
+                activeQuery={discoverSearchQuery || null}
+                isLoading={discoverSearchLoading}
+                error={discoverSearchError}
+              />
+            </>
           )}
           {isMobile || isTablet ? (
             <div className="flex-1 min-h-0 flex flex-col">
             <MobileArtDiscovery
               discoverSearchBar={
-                <DiscoverSearchBar
-                  embedded
-                  value={discoverSearchInput}
-                  onChange={setDiscoverSearchInput}
-                  onSubmit={handleDiscoverSearchSubmit}
-                  onClear={handleDiscoverSearchClear}
-                  activeQuery={discoverSearchQuery || null}
-                  isLoading={discoverSearchLoading}
-                  error={discoverSearchError}
-                />
+                <>
+                  <JoinBanner onOpenHowItWorks={() => setView("why-kaleidorium")} />
+                  <DiscoverSearchBar
+                    embedded
+                    value={discoverSearchInput}
+                    onChange={setDiscoverSearchInput}
+                    onSubmit={handleDiscoverSearchSubmit}
+                    onClear={handleDiscoverSearchClear}
+                    activeQuery={discoverSearchQuery || null}
+                    isLoading={discoverSearchLoading}
+                    error={discoverSearchError}
+                  />
+                </>
               }
               artworks={currentArtworkList}
               currentIndex={currentIndex}
