@@ -956,7 +956,7 @@ const handleButtonAction = async (action: 'like' | 'dislike' | 'info', artwork: 
                   }}
                 >
                   <Info className="mr-3 h-5 w-5" />
-                  How it works?
+                  Why Join?
                 </Button>
                 <Button
                   variant="ghost"
@@ -1759,7 +1759,7 @@ const handleButtonAction = async (action: 'like' | 'dislike' | 'info', artwork: 
                 }}
               >
                 <Info className="mr-3 h-5 w-5" />
-                How it works?
+                Why Join?
               </Button>
               <Button
                 variant="ghost"

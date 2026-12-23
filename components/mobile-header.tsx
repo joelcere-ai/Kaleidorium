@@ -96,7 +96,7 @@ export function MobileHeader({ currentPage }: MobileHeaderProps) {
                 }}
               >
                 <Info className="mr-3 h-5 w-5" />
-                How it works?
+                Why Join?
               </Button>
               <Button
                 variant="ghost"

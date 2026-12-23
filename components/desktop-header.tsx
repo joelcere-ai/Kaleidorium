@@ -47,7 +47,7 @@ export function DesktopHeader({
     }
   }, [currentPage]);
 
-  // "How it works?" stays active on the shared page. Artist and gallery landings have their own items.
+  // "Why Join?" stays active on the shared page. Artist and gallery landings have their own items.
   const isWhySelected = () =>
     !audience &&
     (currentPage === "why-kaleidorium" || currentPage === "about");
@@ -146,7 +146,7 @@ export function DesktopHeader({
             className={navLinkClass(isWhySelected())}
             onClick={() => handleNavigation("why-kaleidorium")}
           >
-            How it works?
+            Why Join?
           </button>
 
           <button
@@ -209,7 +209,7 @@ export function DesktopHeader({
             </Button>
             <Button variant="ghost" className="mobile-menu-btn w-full"
               onClick={() => handleNavigation("why-kaleidorium")}>
-              <Info className="mr-3 h-5 w-5" />How it works?
+              <Info className="mr-3 h-5 w-5" />Why Join?
             </Button>
             <Button variant="ghost" className="mobile-menu-btn w-full"
               onClick={() => openAudience("artist")}>
