@@ -6,8 +6,8 @@ interface JoinBannerProps {
 
 export function JoinBanner({ onOpenHowItWorks }: JoinBannerProps) {
   return (
-    <div className="shrink-0 bg-[#F0EBFF] px-4 py-2 text-center">
-      <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-sm text-[#1E1E1C]">
+    <div className="shrink-0 overflow-hidden bg-[#F0EBFF] px-4 py-2 text-center">
+      <p className="join-banner-text flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-sm text-[#1E1E1C]">
         <span>Stop doomscrolling. Start artscrolling.</span>
         <a
           href="/?view=why-kaleidorium"
